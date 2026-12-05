@@ -1,0 +1,269 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  color: #472e37;
+  background: #f7c1d3;
+}
+
+/* ---------- повторяющиеся наклонённые надписи ---------- */
+
+.bg-text {
+  position: fixed;
+  inset: -100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 1rem;
+  transform: rotate(-24deg);
+  font-size: clamp(1.6rem, 4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: rgba(71, 46, 55, 0.12);
+  pointer-events: none;
+  user-select: none;
+}
+
+.bg-row:nth-child(even) {
+  margin-left: -10rem;
+}
+
+.bg-row:nth-child(3n) {
+  margin-left: -18rem;
+}
+
+/* ---------- наклонённый блик ---------- */
+
+.glare {
+  position: fixed;
+  inset: -60%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 44%,
+    rgba(255, 240, 245, 0) 46%,
+    rgba(255, 240, 245, 0.65) 49%,
+    #fff5f8 50%,
+    rgba(255, 240, 245, 0.65) 51%,
+    transparent 56%
+  );
+  filter: blur(3px);
+  animation: glareSweep 9s linear infinite;
+}
+
+@keyframes glareSweep {
+  from { transform: translateX(-60%); }
+  to   { transform: translateX(60%); }
+}
+
+/* ---------- контент ---------- */
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: #472e37;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55), 0 10px 30px rgba(130, 67, 87, 0.25);
+  animation: riseIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* отдельный текст "игра временно удалена" */
+.status-text {
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  background: #855c6b9d;
+  border: 1.5px solid rgba(73, 48, 57, 0.2);
+  font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+  font-weight: 800;
+  color: #472e37;
+  text-shadow: 0 1px 0 #f7c1d3;
+  box-shadow: 0 6px 18px rgba(71, 46, 55, 0.12);
+  animation: riseIn 0.9s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.footer-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+  color: #472e37;
+  text-shadow: 0 1px 0 #f0d7df;
+  animation: riseIn 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- кнопки ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 2.6rem;
+  overflow: hidden;
+  border: 2px solid rgba(247, 193, 211, 0.35);
+  border-radius: 999px;
+  background: #472e37;
+  color: #f0d7df;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(71, 46, 55, 0.35), inset 0 0 0 1px rgba(247, 193, 211, 0.08);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+
+/* блик, пробегающий по кнопке при наведении */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(247, 193, 211, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  transform: skewX(-20deg) translateX(320%);
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.04);
+  border-color: rgba(247, 193, 211, 0.85);
+  box-shadow: 0 16px 34px rgba(71, 46, 55, 0.5), 0 0 24px rgba(247, 193, 211, 0.45);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #472e37;
+  outline-offset: 4px;
+}
+
+/* кнопка "играть" */
+.btn-play {
+  padding: 1.1rem 3.4rem;
+  font-size: 1.35rem;
+  animation: riseIn 0.9s 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.btn-play::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  animation: pulseRing 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseRing {
+  0%        { box-shadow: 0 0 0 0 rgba(71, 46, 55, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(71, 46, 55, 0); }
+}
+
+/* кнопка "тгк" */
+.btn-tg {
+  padding: 0.6rem 1.5rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  animation: tgGlow 3s ease-in-out infinite;
+}
+
+@keyframes tgGlow {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.25); }
+}
+
+/* ---------- появление ---------- */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- мобильная версия ---------- */
+
+@media (max-width: 600px) {
+  .content {
+    gap: 1.4rem;
+    padding: 1.2rem;
+  }
+
+  .bg-text {
+    gap: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .status-text {
+    font-size: 1rem;
+    padding: 0.45rem 1.1rem;
+  }
+
+  .btn-play {
+    padding: 1rem 2.4rem;
+    font-size: 1.1rem;
+  }
+
+  .footer-line {
+    gap: 0.6rem;
+    font-size: 1rem;
+  }
+}
+
+/* уважаем настройку "меньше движения" */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
